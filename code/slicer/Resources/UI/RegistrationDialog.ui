@@ -1,0 +1,193 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+ <class>RegistrationDialog</class>
+ <widget class="QDialog" name="RegistrationDialog">
+  <property name="windowTitle">
+   <string>刚性配准与独立检查点</string>
+  </property>
+  <layout class="QVBoxLayout" name="registrationLayout">
+   <item>
+    <widget class="QLabel" name="registrationPointCountLabel">
+     <property name="text">
+      <string>按相同顺序采集模型点与探针点；至少 3 对非共线点。</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="pickModelPointButton">
+     <property name="text">
+      <string>拾取模型拟合点</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="pickProbePointButton">
+     <property name="text">
+      <string>采集对应探针点</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="Pick_ModelPoint1_label">
+     <property name="text">
+      <string>模型点 1：未选取</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="Repick_ModelPoint1_Button">
+     <property name="text">
+      <string>重选模型点 1</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="Pick_TargetPoint1_label">
+     <property name="text">
+      <string>探针点 1：未采集</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="Repick_TargetPoint1_Button">
+     <property name="text">
+      <string>重采探针点 1</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="Pick_ModelPoint2_label">
+     <property name="text">
+      <string>模型点 2：未选取</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="Repick_ModelPoint2_Button">
+     <property name="text">
+      <string>重选模型点 2</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="Pick_TargetPoint2_label">
+     <property name="text">
+      <string>探针点 2：未采集</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="Repick_TargetPoint2_Button">
+     <property name="text">
+      <string>重采探针点 2</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="Pick_ModelPoint3_label">
+     <property name="text">
+      <string>模型点 3：未选取</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="Repick_ModelPoint3_Button">
+     <property name="text">
+      <string>重选模型点 3</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="Pick_TargetPoint3_label">
+     <property name="text">
+      <string>探针点 3：未采集</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="Repick_TargetPoint3_Button">
+     <property name="text">
+      <string>重采探针点 3</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="pickCheckModelPointButton">
+     <property name="text">
+      <string>拾取独立检查模型点</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="captureCheckProbePointButton">
+     <property name="text">
+      <string>采集对应独立检查探针点</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="resetCheckPointsButton">
+     <property name="text">
+      <string>清除独立检查点</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBox_Actions">
+     <property name="title">
+      <string>计算与绑定</string>
+     </property>
+     <layout class="QVBoxLayout" name="registrationActionsLayout">
+      <item>
+       <widget class="QPushButton" name="calculateRegButton">
+        <property name="text">
+         <string>计算、保存并应用刚性配准</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="resetRegButton">
+        <property name="text">
+         <string>清除配准点</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="registrationNoteLabel">
+     <property name="text">
+      <string>FRE 只评价参与拟合的点。头模反光球组需在配准完成后单独绑定。</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources />
+ <connections />
+</ui>

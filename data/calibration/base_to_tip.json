@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "convention": "A=Y@B(q)@X",
+  "units": "mm",
+  "X": {
+    "direction": "Tip_to_Platform",
+    "pose_notation": "T_Platform_Tip",
+    "matrix": [
+      [
+        0.9998371666779723,
+        -0.017834839277250603,
+        -0.00274929760458921,
+        1.7010825824268423
+      ],
+      [
+        -0.017884788420071518,
+        -0.9996525513610304,
+        -0.019362616056526484,
+        36.08685367182164
+      ],
+      [
+        -0.002403013219523034,
+        0.019408633783392665,
+        -0.9998087469421986,
+        -185.8159610648858
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "Y": {
+    "direction": "Base_to_World",
+    "matrix": [
+      [
+        0.8302871294367042,
+        -0.5570441843920403,
+        0.018029401730672776,
+        -231.75737013102312
+      ],
+      [
+        -0.5546706520358029,
+        -0.829044015083418,
+        -0.07089773497469515,
+        712.5976199123439
+      ],
+      [
+        0.05444033855457104,
+        0.04886509684193614,
+        -0.9973206364297754,
+        971.7922353184249
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "geometry": {
+    "dz_mm": 28.94203687778444,
+    "dz_bounds_mm": [
+      5.0,
+      100.0
+    ],
+    "version": "operator_fixed_legacy_tool_reference"
+  },
+  "metadata": {
+    "tool_reference_mode": "operator_fixed_tool",
+    "tool_validation_bypassed": true,
+    "acceptance": "operator_supplied_no_physical_validation",
+    "source": "user_provided_legacy_matrix",
+    "authorization_date": "2026-11-09",
+    "requires_base_frame_each_start": true,
+    "fixed_installation_confirmed_by_user": true,
+    "validation_status": "operator_fixed_tool",
+    "reference_path": "E:\\Slicer-5.2.1-win-amd64\\Slicer 5.2.1\\mo\\module1\\module1\\fixed_tool_reference.json",
+    "reference_sha256": "1292aeaa801138686508667817c23e811a92afe657fa6903ad7147702306fdea",
+    "geometry_version": "operator_fixed_legacy_tool_reference",
+    "artifact_compatibility": "operator_fixed_tool_explicit_digest_override",
+    "base_frame_method": "Y=A@inverse(X)@inverse(B_current)",
+    "base_frame_sampled_wall_time": 1794413961.3391035,
+    "base_frame_state_cmd": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "base_frame_acceptance": "fresh_pose_sample_with_operator_fixed_X",
+    "source_sha256": "4dfe5ccb67fca4f41e23f73058160f44573f207358644b95e4d09735f0c3fba9"
+  }
+}

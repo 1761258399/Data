@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "path": "E:\\Slicer-5.2.1-win-amd64\\Slicer 5.2.1\\mo\\module1\\module1\\experiment_data\\gpr_sessions\\gpr_pose_data_event_v5_TEST1_20261110_065532_T1_1794265049916.csv",
+      "session_id": "TEST1_20261110_065532_T1_1794265049916",
+      "sha256": "0efe466ba8960c54a5483024b442bf852ce8d5f4d9b20272d727b51bf1d3e3d0",
+      "role": "TEST",
+      "reason": "retained_TEST_not_for_DEV"
+    },
+    {
+      "path": "E:\\Slicer-5.2.1-win-amd64\\Slicer 5.2.1\\mo\\module1\\module1\\experiment_data\\gpr_sessions\\gpr_pose_data_event_v5_HP_20261110_071346_1794266026850857500_T1_1794266032749.csv",
+      "session_id": "HP_20261110_071346_1794266026850857500_T1_1794266032749",
+      "sha256": "b8ba11e664217946beeb50295909646e525b5f5788343c1140e051cc0cda1636",
+      "role": "TEST",
+      "reason": "retained_TEST_not_for_DEV"
+    },
+    {
+      "path": "E:\\Slicer-5.2.1-win-amd64\\Slicer 5.2.1\\mo\\module1\\module1\\experiment_data\\gpr_sessions\\gpr_pose_data_event_v5_TEST3_20261110_071346_1794266026850857500_T1_1794266918488.csv",
+      "session_id": "TEST3_20261110_071346_1794266026850857500_T1_1794266918488",
+      "sha256": "4a59f10bce54d07287824ee3f6b09668c3264fd51b08b5131f2a9667e3476365",
+      "role": "TEST",
+      "reason": "retained_TEST_not_for_DEV"
+    },
+    {
+      "path": "E:\\Slicer-5.2.1-win-amd64\\Slicer 5.2.1\\mo\\module1\\module1\\experiment_data\\gpr_sessions\\gpr_pose_data_event_v5_TEST4_20261110_071346_1794266026850857500_T1_1794267781052.csv",
+      "session_id": "TEST4_20261110_071346_1794266026850857500_T1_1794267781052",
+      "sha256": "98ab68aa62aec72654cf0071f9f7ba260ccdfce756b6a5a0b5f09837b5073ed2",
+      "role": "TEST",
+      "reason": "retained_TEST_not_for_DEV"
+    },
+    {
+      "path": "E:\\Slicer-5.2.1-win-amd64\\Slicer 5.2.1\\mo\\module1\\module1\\experiment_data\\gpr_sessions\\test5.csv",
+      "session_id": "HP_20261006_192938_T1_1791304272887",
+      "sha256": "4529e5c66830b013c7016e6a0c628bb1b2e597855d52bb6b1a59f2ac8d6ba61f",
+      "role": "TEST",
+      "reason": "retained_TEST_not_for_DEV"
+    }
+  ]
+}

@@ -1,0 +1,2039 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>module</class>
+ <widget class="qMRMLWidget" name="module">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>956</width>
+    <height>1141</height>
+   </rect>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="launcherGroupBox">
+     <property name="title">
+      <string>实验模块导航</string>
+     </property>
+     <layout class="QVBoxLayout" name="launcherLayout">
+      <item>
+       <widget class="QLabel" name="launcherHintLabel">
+        <property name="text">
+         <string>【UI v4 整理版】六个页签按流程排列；运动控制始终在上方，目标输入与日志在下方。</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QGridLayout" name="launcherGrid" />
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="controlGroupBox">
+     <property name="title">
+      <string>运动控制</string>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <item>
+       <layout class="QVBoxLayout" name="verticalLayout_2">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_3">
+          <item>
+           <widget class="QPushButton" name="homeButton">
+            <property name="text">
+             <string>HOME（回到原点）</string>
+            </property>
+            <property name="toolTip">
+             <string>后台数值任务或采样尚未结束时禁止 HOME；取消后台任务后仍需等待线程结束。STOP 后的真实 HOME 用于恢复命令坐标。</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="calibrateBaseToTipButton">
+            <property name="toolTip">
+             <string>标定基座坐标系到探针尖端的变换矩阵</string>
+            </property>
+            <property name="styleSheet">
+             <string>background-color: #2196f3; color: white; font-weight: bold;</string>
+            </property>
+            <property name="text">
+             <string>全位姿 X / Y 标定</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="calibrateButton">
+            <property name="styleSheet">
+             <string>background-color: #4caf50; color: white; font-weight: bold;</string>
+            </property>
+            <property name="text">
+             <string>标定 Base Frame</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="stopButton">
+            <property name="styleSheet">
+             <string>background-color: #e53935; color: white;</string>
+            </property>
+            <property name="text">
+             <string>STOP（停止）</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="returnZeroButton">
+            <property name="text">
+             <string>返回名义零位（不替代 HOME）</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QPushButton" name="calibrateDzButton">
+          <property name="toolTip">
+           <string>根据采集数据优化 dz 参数</string>
+          </property>
+          <property name="text">
+           <string>标定 dz 参数</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="jointOptimizationButton">
+          <property name="toolTip">
+           <string>联合优化 dz、Base-to-Tip 和 World-to-Base 参数</string>
+          </property>
+          <property name="styleSheet">
+           <string>font-weight: bold; color: purple;</string>
+          </property>
+          <property name="text">
+           <string>固定工具旋转的位置细化</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="calibrationStatusLabel">
+          <property name="text">
+           <string>未标定</string>
+          </property>
+         </widget>
+        </item>
+       <item>
+        <widget class="QLabel" name="fixedToolModeLabel">
+         <property name="text"><string>工具 X：按标定文件加载</string></property>
+         <property name="wordWrap"><bool>true</bool></property>
+        </widget>
+       </item>
+        <item>
+         <widget class="QLabel" name="baseToTipCalibrationStatusLabel">
+          <property name="text">
+           <string>Base-to-Tip：未标定</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item><widget class="QTabWidget" name="moduleTabWidget"><property name="currentIndex"><number>0</number></property><property name="maximumSize"><size><width>16777215</width><height>560</height></size></property><widget class="QWidget" name="tabConnect"><attribute name="title"><string>① 连接</string></attribute><layout class="QVBoxLayout" name="tabConnectLayout"><item><widget class="QScrollArea" name="tabConnectScroll"><property name="widgetResizable"><bool>true</bool></property><widget class="QWidget" name="tabConnectContent"><layout class="QVBoxLayout" name="tabConnectContentLayout"><item>
+       <widget class="QPushButton" name="connectNDIButton">
+        <property name="toolTip">
+         <string>连接NDI光学跟踪设备</string>
+        </property>
+        <property name="text">
+         <string>连接NDI设备</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QTextEdit" name="coordinateTextEdit">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>300</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>400</height>
+         </size>
+        </property>
+        <property name="toolTip">
+         <string>显示探针尖端坐标和变换矩阵</string>
+        </property>
+        <property name="readOnly">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     <item>
+    <widget class="QGroupBox" name="serialGroupBox">
+     <property name="title">
+      <string>串口设置</string>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout_2">
+      <item>
+       <widget class="QComboBox" name="portComboBox">
+        <property name="enabled">
+         <bool>true</bool>
+        </property>
+        <property name="editable">
+         <bool>false</bool>
+        </property>
+        <property name="currentText">
+         <string>COM1</string>
+        </property>
+        <item>
+         <property name="text">
+          <string>COM1</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>COM2</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>COM3</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>COM4</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>COM5</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>COM6</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>COM7</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>COM8</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="baudComboBox">
+        <property name="currentText">
+         <string>57600</string>
+        </property>
+        <property name="currentIndex">
+         <number>5</number>
+        </property>
+        <item>
+         <property name="text">
+          <string>2400</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>4800</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>9600</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>19200</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>38400</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>57600</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>115200</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="connectButton">
+        <property name="text">
+         <string>连接串口</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   </layout></widget></widget></item></layout></widget><widget class="QWidget" name="tabCalib"><attribute name="title"><string>② 标定</string></attribute><layout class="QVBoxLayout" name="tabCalibLayout"><item><widget class="QScrollArea" name="tabCalibScroll"><property name="widgetResizable"><bool>true</bool></property><widget class="QWidget" name="tabCalibContent"><layout class="QVBoxLayout" name="tabCalibContentLayout"><item>
+    <widget class="QGroupBox" name="groupBox_RegistrationEntry">
+     <property name="title">
+      <string>坐标配准</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_RegEntry">
+      <item>
+       <widget class="QPushButton" name="openRegistrationDialogButton">
+        <property name="font">
+         <font>
+          <weight>75</weight>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="text">
+         <string>打开配准对话框</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+       <widget class="QComboBox" name="ukfReferenceSourceComboBox">
+        <item>
+         <property name="text">
+          <string>命令账本代理（不算独立真值）</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>手动参考（未同步，不算独立验真）</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>同步独立四轴参考 CSV</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="ukfExternalTruthEdit">
+        <property name="placeholderText">
+         <string>X1 Y1 X2 Y2（mm）</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="applyUkfExternalTruthButton">
+        <property name="text">
+         <string>应用下一事件的手动参考</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="loadExternalReferenceButton">
+        <property name="text">
+         <string>选择同步参考 CSV / 实时追加文件</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="externalReferenceStatusLabel">
+        <property name="text">
+         <string>同步参考必须含 RunId、HostMonoTime、IndependentReference=1、ClockSyncValid=1。</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QDoubleSpinBox" name="externalReferenceToleranceSpin">
+        <property name="minimum">
+         <double>0.001</double>
+        </property>
+        <property name="maximum">
+         <double>1.0</double>
+        </property>
+        <property name="value">
+         <double>0.02</double>
+        </property>
+        <property name="suffix">
+         <string> s 最大配对时间差</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QTableWidget" name="ukfComparisonTableWidget">
+        <property name="rowCount">
+         <number>4</number>
+        </property>
+        <property name="columnCount">
+         <number>6</number>
+        </property>
+        <column>
+         <property name="text">
+          <string>轴</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>原始测量</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>UKF 后验</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>参考</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>原始误差</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>UKF 误差</string>
+         </property>
+        </column>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="ukfComparisonSummaryLabel">
+        <property name="text">
+         <string>尚无验证事件。</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="exportUkfComparisonButton">
+        <property name="text">
+         <string>导出 UKF 对比与诊断</string>
+        </property>
+       </widget>
+      </item>
+     </layout></widget></widget></item></layout></widget><widget class="QWidget" name="tabSessions"><attribute name="title"><string>③ 会话模型</string></attribute><layout class="QVBoxLayout" name="tabSessionsLayout"><item><widget class="QScrollArea" name="tabSessionsScroll"><property name="widgetResizable"><bool>true</bool></property><widget class="QWidget" name="tabSessionsContent"><layout class="QVBoxLayout" name="tabSessionsContentLayout"><item><widget class="QGroupBox" name="sessionTrialGroupBox"><property name="title"><string>会话与试验</string></property><layout class="QVBoxLayout" name="sessionTrialLayout"><item>
+       <layout class="QHBoxLayout" name="horizontalLayout_ExperimentContext">
+        <item>
+         <widget class="QLabel" name="experimentSessionLabel">
+          <property name="text">
+           <string>实验会话：</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="experimentSessionEdit">
+          <property name="toolTip">
+           <string>填写新的会话名称后可点击“新建会话”确认；也可先新建再修改名称。实际采集读取此框的名称。</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="experimentTrialLabel">
+          <property name="text">
+           <string>试验编号：</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QSpinBox" name="experimentTrialSpinBox">
+          <property name="minimum">
+           <number>1</number>
+          </property>
+          <property name="maximum">
+           <number>9999</number>
+          </property>
+          <property name="value">
+           <number>1</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="newExperimentSessionButton">
+          <property name="toolTip">
+           <string>保留刚输入的新名称并将试验编号重置为1；未改名、名称为空或连续再次新建时，自动生成唯一HP名称。</string>
+          </property>
+          <property name="text">
+           <string>新建会话</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="nextExperimentTrialButton">
+          <property name="toolTip">
+           <string>保留当前目标点并进入下一试验编号</string>
+          </property>
+          <property name="text">
+           <string>下一次试验</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="stopExperimentButton">
+          <property name="styleSheet">
+           <string>background-color: #c62828; color: white; font-weight: bold;</string>
+          </property>
+          <property name="text">
+           <string>停止实验</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QLabel" name="experimentStatusLabel">
+        <property name="text">
+         <string>就绪：刚性头模</string>
+        </property>
+       </widget>
+      </item>
+      </layout></widget></item><item>
+       <widget class="QLabel" name="experimentRevisionLabel">
+        <property name="text">
+         <string>修订版 2026-10-20｜固定基座、刚性头模｜真实硬件性能须在本地验证</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="experimentPreflightButton">
+        <property name="text">
+         <string>检查基本实验准备状态</string>
+        </property>
+        <property name="toolTip">
+         <string>检查完整程序包、空闲状态、串口 HOME、新鲜探针、非空 Head 和 X Y 标定。各方法在启动时还会检查目标及模型。</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="loadSessionRolesButton">
+        <property name="text">
+         <string>导入 FIT / SEL / CAL / TEST 会话清单</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="clearSessionRolesButton">
+        <property name="text">
+         <string>清除角色清单，恢复手动选择</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="sessionRolesLabel">
+        <property name="text">
+         <string>未导入会话清单；各会话必须按角色独立使用。</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="calibrateGprButton">
+        <property name="text">
+         <string>独立 CAL：另存新模型工件</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="selectGprModelButton">
+        <property name="text">
+         <string>独立 SEL：选择模型并另存冻结工件</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="selectCompareModelsButton">
+        <property name="text">
+         <string>选择 TEST 比较模型（可多选）</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="modelComparisonLabel">
+        <property name="text">
+         <string>只读 TEST 默认评价当前加载模型。</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="analysisJobStatusLabel">
+        <property name="text">
+         <string>离线分析空闲</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="cancelAnalysisJobButton">
+        <property name="text">
+         <string>取消后台训练 / 分析结果采用</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="learningPresetLabel">
+        <property name="text">
+         <string>消融预设（实际策略在启动时冻结）</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="learningPresetCombo">
+        <item>
+         <property name="text">
+          <string>全部通道</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>去状态均值</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>去过程协方差</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>去前馈</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>去置信缩放</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>去增益调度</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>全部学习关闭</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>固定增益、固定前馈权重</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>固定增益 保留前馈置信缩放</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="applyLearningPresetButton">
+        <property name="text">
+         <string>应用消融预设</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="pathOrderLabel">
+        <property name="text">
+         <string>路径顺序：AB 为普通开环→GPR，BA 为 GPR→普通开环。两段起点应一致。</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="pathOrderCombo">
+        <item>
+         <property name="text">
+          <string>按试次交替 AB / BA</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>固定 AB</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>固定 BA</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>自由顺序（探索）</string>
+         </property>
+        </item>
+        <property name="toolTip">
+         <string>同一试次固定顺序、标定、工况与测量设置，第二段复用第一段名义路径。静态路径对照应保持头模不动。</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="returnPairStartButton">
+        <property name="text">
+         <string>返回当前路径配对的共同起点</string>
+        </property>
+        <property name="toolTip">
+         <string>返回该试次第一段记录的四轴序列化起点；不能替代 STOP 后所需的真实 HOME。</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="sweepSeedLabel">
+        <property name="text">
+         <string>采集种子（相同种子用于各策略的配对回放）</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QSpinBox" name="sweepSeedSpin">
+        <property name="minimum">
+         <number>0</number>
+        </property>
+        <property name="maximum">
+         <number>2147483647</number>
+        </property>
+        <property name="value">
+         <number>20261020</number>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="applySweepSeedButton">
+        <property name="text">
+         <string>设置下一会话采集种子</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="exportExperimentAuditButton">
+        <property name="text">
+         <string>导出配置、依赖和全尝试审计</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="geometryNominalLabel">
+        <property name="text">
+         <string>名义层间距须按实物核对。旧独立代码默认 32 mm；修改后必须重新标定。</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QDoubleSpinBox" name="geometryDzSpin">
+        <property name="minimum">
+         <double>5.0</double>
+        </property>
+        <property name="maximum">
+         <double>100.0</double>
+        </property>
+        <property name="value">
+         <double>32.0</double>
+        </property>
+        <property name="suffix">
+         <string> mm 名义层间距</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="applyNominalGeometryButton">
+        <property name="text">
+         <string>设置名义层间距并标记待重新标定</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="loadTargetPlanButton">
+        <property name="text">
+         <string>导入实验目标与方法计划</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="targetPlanStatusLabel">
+        <property name="text">
+         <string>未导入目标计划；坐标必须为 World，方向必须为非零向量。</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="nextPlannedTargetButton">
+        <property name="text">
+         <string>应用下一计划目标（不自动运动）</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="runPlannedTargetButton">
+        <property name="text">
+         <string>执行当前计划目标</string>
+        </property>
+       </widget>
+      </item>
+     <item>
+       <widget class="QGroupBox" name="gprExperimentGroupBox">
+        <property name="title">
+         <string>GPR 多会话数据采集与留出评估</string>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_GprExperiment">
+         <item>
+          <layout class="QHBoxLayout" name="horizontalLayout_GprCollection">
+           <item>
+            <widget class="QLabel" name="gprEventCountLabel">
+             <property name="text">
+              <string>扫频命令数：</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QSpinBox" name="gprEventCountSpinBox">
+             <property name="minimum">
+              <number>20</number>
+             </property>
+             <property name="maximum">
+              <number>6000</number>
+             </property>
+             <property name="singleStep">
+              <number>20</number>
+             </property>
+             <property name="value">
+              <number>4000</number>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="startSweepButton">
+             <property name="toolTip">
+              <string>在刚性头模上采集一组按命令事件对齐的 GPR 数据会话</string>
+             </property>
+             <property name="text">
+              <string>开始扫频采集</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="horizontalLayout_GprModel">
+           <item>
+            <widget class="QPushButton" name="selectGprSessionsButton">
+             <property name="toolTip">
+              <string>选择兼容的 schema-v5 会话用于合并训练一个模型</string>
+             </property>
+             <property name="text">
+              <string>选择训练会话</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="trainGPRButton">
+             <property name="toolTip">
+              <string>根据选定会话训练多会话 GPR 模型</string>
+             </property>
+             <property name="text">
+              <string>FIT：后台训练并另存新工件</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="selectGprCalibrationSessionsButton">
+             <property name="toolTip">
+              <string>选择未参与训练的会话，用于校准 GPR 预测标准差</string>
+             </property>
+             <property name="text">
+              <string>选择校准会话</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="evaluateGprButton">
+             <property name="toolTip">
+              <string>在未参与训练的会话上评估预测误差和区间覆盖率</string>
+             </property>
+             <property name="text">
+              <string>只读 TEST：评价留出会话</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QLabel" name="gprSessionSelectionLabel">
+           <property name="text">
+            <string>已选择训练会话：0</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="gprCalibrationSelectionLabel">
+           <property name="text">
+            <string>不确定性校准会话：0</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item><widget class="QGroupBox" name="toolReuseGroupBox"><property name="title"><string>工具复用与迟滞</string></property><layout class="QVBoxLayout" name="toolReuseLayout"><item><layout class="QHBoxLayout" name="toolReuseRow"><item><widget class="QPushButton" name="toolReuseCheckButton"><property name="text"><string>工具复用判定</string></property></widget></item><item><widget class="QLabel" name="toolReuseStatusLabel"><property name="text"><string>（未检查）</string></property></widget></item></layout></item><item><layout class="QHBoxLayout" name="hysteresisRow"><item><widget class="QPushButton" name="hysteresisReportButton"><property name="text"><string>迟滞辨识报告</string></property></widget></item><item><widget class="QLabel" name="hysteresisStatusLabel"><property name="text"><string>（未生成）</string></property></widget></item></layout></item></layout></widget></item></layout></widget></widget></item></layout></widget><widget class="QWidget" name="tabExecution"><attribute name="title"><string>④ 实验执行</string></attribute><layout class="QVBoxLayout" name="tabExecutionLayout"><item><widget class="QScrollArea" name="tabExecutionScroll"><property name="widgetResizable"><bool>true</bool></property><widget class="QWidget" name="tabExecutionContent"><layout class="QVBoxLayout" name="tabExecutionContentLayout"><item>
+       <widget class="QGroupBox" name="ndiDropoutExperimentGroupBox">
+        <property name="title">
+         <string>软件注入 NDI 丢帧实验</string>
+        </property>
+        <layout class="QGridLayout" name="gridLayout_NdiDropoutExperiment">
+         <item row="0" column="0">
+          <widget class="QLabel" name="ndiDropoutModeLabel">
+           <property name="text">
+            <string>模式：</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QComboBox" name="ndiDropoutModeComboBox">
+           <property name="toolTip">
+            <string>在指定时间内屏蔽指定数量的新原始帧，或屏蔽全部帧</string>
+           </property>
+           <item>
+            <property name="text">
+             <string>屏蔽帧数</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>持续时间（毫秒）</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item row="0" column="2">
+          <widget class="QLabel" name="ndiDropoutValueLabel">
+           <property name="text">
+            <string>数值：</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="3">
+          <widget class="QSpinBox" name="ndiDropoutValueSpinBox">
+           <property name="minimum">
+            <number>1</number>
+           </property>
+           <property name="maximum">
+            <number>5000</number>
+           </property>
+           <property name="value">
+            <number>10</number>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="4">
+          <widget class="QLabel" name="ndiDropoutStopLabel">
+           <property name="text">
+            <string>停止等待：</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="5">
+          <widget class="QSpinBox" name="ndiDropoutStopSpinBox">
+           <property name="toolTip">
+            <string>控制侧 NDI 数据持续不可用超过该时间后发送一次硬件 STOP</string>
+           </property>
+           <property name="suffix">
+            <string> 毫秒</string>
+           </property>
+           <property name="minimum">
+            <number>100</number>
+           </property>
+           <property name="maximum">
+            <number>5000</number>
+           </property>
+           <property name="singleStep">
+            <number>100</number>
+           </property>
+           <property name="value">
+            <number>500</number>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0" colspan="3">
+          <widget class="QPushButton" name="injectNdiDropoutButton">
+           <property name="toolTip">
+            <string>保持原始采集运行，同时对控制、UKF、GPR 和路径采样屏蔽选定的新帧</string>
+           </property>
+           <property name="text">
+            <string>注入 NDI 丢帧</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="3" colspan="3">
+          <widget class="QPushButton" name="cancelNdiDropoutButton">
+           <property name="toolTip">
+            <string>结束屏蔽，并等待第一帧真正的新原始数据以确认恢复</string>
+           </property>
+           <property name="text">
+            <string>取消 / 恢复</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0" colspan="6">
+          <widget class="QLabel" name="ndiDropoutStatusLabel">
+           <property name="text">
+            <string>就绪：可进行软件注入的 NDI 完全丢帧实验</string>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="pathExperimentGroupBox">
+        <property name="title">
+         <string>开环 / GPR 路径对照实验</string>
+        </property>
+        <layout class="QHBoxLayout" name="horizontalLayout_PathExperiment">
+         <item>
+          <widget class="QPushButton" name="moveTargetSequenceButton">
+           <property name="toolTip">
+            <string>仅移动 X1/Y1（X2/Y2 锁定）；相邻选点间单条 GOTO，每段曲线最多显示 3 个中途实测点</string>
+           </property>
+           <property name="text">
+            <string>运行开环路径</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="moveTargetSequenceGprButton">
+           <property name="toolTip">
+            <string>仅移动 X1/Y1（X2/Y2 锁定且不接受 GPR 补偿）；每段单条 GOTO，曲线最多显示 3 个中途实测点</string>
+           </property>
+           <property name="text">
+            <string>运行 GPR 路径</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="exportComparisonButton">
+           <property name="toolTip">
+            <string>两条路径完成后导出配对路径指标</string>
+           </property>
+           <property name="text">
+            <string>导出路径对比</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="manualTrialGroupBox">
+        <property name="title">
+         <string>手动单点试验（选点 → A/B/C 三种控制）</string>
+        </property>
+        <layout class="QGridLayout" name="gridLayout_ManualTrial">
+         <item row="0" column="0">
+          <widget class="QPushButton" name="manualPickButton">
+           <property name="toolTip">
+            <string>在 3D 视图点两次：第 1 点为入点，两点连线为方向；也可直接在下方“目标点/方向向量”框内填写</string>
+           </property>
+           <property name="text">
+            <string>选点并取方向</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1" colspan="2">
+          <widget class="QLabel" name="manualTrialStatusLabel">
+           <property name="text">
+            <string>未选点：请点“选点并取方向”，或填写目标点与方向</string>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QPushButton" name="manualTrialDlsButton">
+           <property name="toolTip">
+            <string>手动 A 组：几何闭环 DLS，不使用学习分量</string>
+           </property>
+           <property name="text">
+            <string>A：DLS</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QPushButton" name="manualTrialUkfButton">
+           <property name="toolTip">
+            <string>手动 B 组：UKF 闭环，不使用学习分量</string>
+           </property>
+           <property name="text">
+            <string>B：UKF</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="2">
+          <widget class="QPushButton" name="manualTrialUkfGprButton">
+           <property name="toolTip">
+            <string>手动 C 组：UKF + 残差 GP 前馈；每次结束自动写一行到 experiment_data/manual_trials.csv</string>
+           </property>
+           <property name="text">
+            <string>C：UKF+GPR</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="feedbackExperimentGroupBox">
+        <property name="title">
+         <string>目标定位与反馈试验</string>
+        </property>
+        <layout class="QGridLayout" name="gridLayout_FeedbackExperiment">
+         <item row="0" column="0">
+          <widget class="QPushButton" name="autoTuneButton">
+           <property name="text">
+            <string>开始 DLS 试验</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QPushButton" name="ukfButton">
+           <property name="text">
+            <string>开始 UKF 反馈试验</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="2">
+          <widget class="QPushButton" name="ukfGprButton">
+           <property name="toolTip">
+            <string>自适应 UKF+GPR：消除零命令偏置，可采用 0–100% 可信残差；GPR 补偿不超过 UKF 名义命令范数的 50%，不得反转已有轴命令，超过 0.5 mm/轴训练范围时自动退回纯 UKF</string>
+           </property>
+           <property name="text">
+            <string>开始 UKF + GPR 试验</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QPushButton" name="lqrButton">
+           <property name="text">
+            <string>开始 LQR 反馈试验</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QPushButton" name="lqrGprButton">
+           <property name="toolTip">
+            <string>保留 LQR 的保守近场 GPR 调度，同时消除零命令预测偏置并启用 0.5 mm/轴训练范围保护</string>
+           </property>
+           <property name="text">
+            <string>开始 LQR + GPR 试验</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="2">
+          <widget class="QPushButton" name="calculateAccuracyButton">
+           <property name="toolTip">
+            <string>记录停稳后的定位精度，包含当前头模父变换；运动过程误差使用持续跟随导出</string>
+           </property>
+           <property name="text">
+            <string>记录单次静态诊断</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0" colspan="3">
+          <widget class="QLabel" name="adaptiveGprPolicyLabel">
+           <property name="toolTip">
+            <string>完整采用比例、相对权限、零偏置和范围回退状态会写入 control_events CSV，便于与纯 UKF 做配对消融实验</string>
+           </property>
+           <property name="text">
+            <string>UKF+GPR：可信残差自适应 0–100%；补偿 ≤ 名义命令 50%；零偏置消除；单步超出 ±0.5 mm/轴自动回退</string>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0" colspan="3">
+          <widget class="QGroupBox" name="headFollowGroupBox">
+           <property name="title">
+            <string>移动头模持续跟随 基座固定</string>
+           </property>
+           <layout class="QGridLayout" name="gridLayout_HeadFollow">
+            <item row="0" column="0">
+             <widget class="QLabel" name="headFollowModeLabel">
+              <property name="text">
+               <string>跟随方法</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1" colspan="2">
+             <widget class="QComboBox" name="headFollowModeComboBox">
+              <property name="currentIndex">
+               <number>1</number>
+              </property>
+              <item>
+               <property name="text">
+                <string>DLS</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>UKF</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>UKF + GPR</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+            <item row="1" column="0">
+             <widget class="QLabel" name="headFollowResumeLabel">
+              <property name="text">
+               <string>恢复调整阈值倍率</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="1" colspan="2">
+             <widget class="QDoubleSpinBox" name="headFollowResumeFactorSpinBox">
+              <property name="toolTip">
+               <string>达到原位置和角度容差后保持监测；超过容差乘此倍率时恢复调整，避免临界抖动</string>
+              </property>
+              <property name="decimals">
+               <number>2</number>
+              </property>
+              <property name="minimum">
+               <double>1.100000000000000</double>
+              </property>
+              <property name="maximum">
+               <double>5.000000000000000</double>
+              </property>
+              <property name="singleStep">
+               <double>0.100000000000000</double>
+              </property>
+              <property name="value">
+               <double>1.500000000000000</double>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="0">
+             <widget class="QLabel" name="headFollowDurationLabel">
+              <property name="text">
+               <string>跟随时限 秒</string>
+              </property>
+             </widget>
+            </item>
+            <item row="2" column="1" colspan="2">
+             <widget class="QSpinBox" name="headFollowDurationSpinBox">
+              <property name="toolTip">
+               <string>0表示直到手动停止；故障、跟踪失效和不可达目标仍会停止</string>
+              </property>
+              <property name="minimum">
+               <number>0</number>
+              </property>
+              <property name="maximum">
+               <number>86400</number>
+              </property>
+              <property name="value">
+               <number>0</number>
+              </property>
+             </widget>
+            </item>
+            <item row="3" column="0" colspan="3">
+             <widget class="QPushButton" name="continuousHeadFollowButton">
+              <property name="toolTip">
+               <string>要求头模刚体已绑定且基座固定；对准后持续监测，偏离后继续调整；再次点击停止</string>
+              </property>
+              <property name="text">
+               <string>开始持续跟随</string>
+              </property>
+             </widget>
+            </item>
+            <item row="4" column="0" colspan="3">
+             <widget class="QLabel" name="headFollowStatusLabel">
+              <property name="text">
+               <string>未启动</string>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout></widget></widget></item></layout></widget><widget class="QWidget" name="tabEndpoints"><attribute name="title"><string>⑤ 终点分析</string></attribute><layout class="QVBoxLayout" name="tabEndpointsLayout"><item><widget class="QScrollArea" name="tabEndpointsScroll"><property name="widgetResizable"><bool>true</bool></property><widget class="QWidget" name="tabEndpointsContent"><layout class="QVBoxLayout" name="tabEndpointsContentLayout"><item>
+       <widget class="QLabel" name="studyVariantLabel">
+        <property name="text">
+         <string>实验分组名称 写入每次尝试 请在启动前设置</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="studyVariantEdit">
+        <property name="text">
+         <string />
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="feedbackStateSourceCombo">
+        <item>
+         <property name="text">
+          <string>反馈状态 使用UKF后验</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>匹配对照 使用当前原始重建四轴状态</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="headFollowFrameCombo">
+        <item>
+         <property name="text">
+          <string>动态目标 跟随头模</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>对照目标 冻结启动时World坐标</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="headFollowBehaviorCombo">
+        <item>
+         <property name="text">
+          <string>持续闭环跟随</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>对照 一次对准后仅监测</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="p2AblationCombo">
+        <item>
+         <property name="text">
+          <string>完整物理记忆</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>移除play stop机制 no_stop</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>移除停留松弛机制 no_dwell</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="p2FitParametersLabel">
+        <property name="text">
+         <string>以下参数仅控制下一次FIT 加载模型时在线记忆使用工件内冻结参数</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QDoubleSpinBox" name="p2RadiusSmallSpin">
+        <property name="minimum">
+         <double>0.0001</double>
+        </property>
+        <property name="maximum">
+         <double>1.0</double>
+        </property>
+        <property name="value">
+         <double>0.025</double>
+        </property>
+        <property name="decimals">
+         <number>4</number>
+        </property>
+        <property name="suffix">
+         <string> mm 小play半径</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QDoubleSpinBox" name="p2RadiusLargeSpin">
+        <property name="minimum">
+         <double>0.0001</double>
+        </property>
+        <property name="maximum">
+         <double>2.0</double>
+        </property>
+        <property name="value">
+         <double>0.1</double>
+        </property>
+        <property name="decimals">
+         <number>4</number>
+        </property>
+        <property name="suffix">
+         <string> mm 大play半径</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QDoubleSpinBox" name="p2TauSpin">
+        <property name="minimum">
+         <double>0.001</double>
+        </property>
+        <property name="maximum">
+         <double>100.0</double>
+        </property>
+        <property name="value">
+         <double>1.0</double>
+        </property>
+        <property name="decimals">
+         <number>4</number>
+        </property>
+        <property name="suffix">
+         <string> s 松弛时间常数</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QSpinBox" name="gprRestartsSpin">
+        <property name="minimum">
+         <number>0</number>
+        </property>
+        <property name="maximum">
+         <number>10</number>
+        </property>
+        <property name="value">
+         <number>2</number>
+        </property>
+        <property name="suffix">
+         <string> 次优化重启</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QSpinBox" name="gprTrainingSeedSpin">
+        <property name="minimum">
+         <number>0</number>
+        </property>
+        <property name="maximum">
+         <number>2147483647</number>
+        </property>
+        <property name="value">
+         <number>0</number>
+        </property>
+        <property name="suffix">
+         <string> 训练随机种子</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="exportStudyTemplatesButton">
+        <property name="text">
+         <string>导出实验计划与独立测量模板</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="exportBudgetPrefixesButton">
+        <property name="text">
+         <string>导出有效窗口200 400 600真实采集前缀</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="replayMemoryButton">
+        <property name="text">
+         <string>核验完整60维记忆回放</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="runP2ScanButton">
+        <property name="text">
+         <string>P2机制及尺度批量FIT</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="recordHeldoutPoseButton">
+        <property name="text">
+         <string>采集当前位姿 仅作独立验证</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="exportHeldoutPoseButton">
+        <property name="text">
+         <string>评价并导出独立验证位姿</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="clearHeldoutPoseButton">
+        <property name="text">
+         <string>清空内存验证位姿</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="loadTaskReferenceButton">
+        <property name="text">
+         <string>导入独立入点与方向测量</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="analyzeEndpointsButton">
+        <property name="text">
+         <string>合并独立终点测量与全部尝试</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="loadPhysicalStopButton">
+        <property name="text">
+         <string>导入独立故障与实际停机测量</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="analyzeHeadFollowButton">
+        <property name="text">
+         <string>统计动态跟随与安全事件</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="taskReferenceStatusLabel">
+        <property name="text">
+         <string>尚未选择独立入点与方向测量</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="studyScopeLabel">
+        <property name="text">
+         <string>动态NDI诊断与独立测量分别标识 未提供实际停机测量时不报告机械停机时延 旧P2工件需从原始CSV重新训练</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QDoubleSpinBox" name="studyMaxGapSpin">
+        <property name="minimum">
+         <double>0.01</double>
+        </property>
+        <property name="maximum">
+         <double>2.0</double>
+        </property>
+        <property name="value">
+         <double>0.3</double>
+        </property>
+        <property name="suffix">
+         <string> s 最大积分间隔</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QDoubleSpinBox" name="studyLagWeightSpin">
+        <property name="minimum">
+         <double>1.0</double>
+        </property>
+        <property name="maximum">
+         <double>1000.0</double>
+        </property>
+        <property name="value">
+         <double>100.0</double>
+        </property>
+        <property name="suffix">
+         <string> mm 时延方向权重</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QDoubleSpinBox" name="studyLagMaxSpin">
+        <property name="minimum">
+         <double>0.05</double>
+        </property>
+        <property name="maximum">
+         <double>10.0</double>
+        </property>
+        <property name="value">
+         <double>2.0</double>
+        </property>
+        <property name="suffix">
+         <string> s 时延搜索上限</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QDoubleSpinBox" name="studyRecoveryDwellSpin">
+        <property name="minimum">
+         <double>0.05</double>
+        </property>
+        <property name="maximum">
+         <double>10.0</double>
+        </property>
+        <property name="value">
+         <double>0.3</double>
+        </property>
+        <property name="suffix">
+         <string> s 恢复达标保持时间</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="exportCostPrefixesButton">
+        <property name="text">
+         <string>导出等命令与等时间预算前缀</string>
+        </property>
+       </widget>
+      </item>
+     </layout></widget></widget></item></layout></widget><widget class="QWidget" name="tabP1P2"><attribute name="title"><string>⑥ P1P2</string></attribute><layout class="QVBoxLayout" name="tabP1P2Layout"><item><widget class="QScrollArea" name="tabP1P2Scroll"><property name="widgetResizable"><bool>true</bool></property><widget class="QWidget" name="tabP1P2Content"><layout class="QVBoxLayout" name="tabP1P2ContentLayout"><item>
+       <widget class="QLabel" name="p1StrategyLabel">
+        <property name="text"><string>采集策略：</string></property>
+        <property name="buddy"><cstring>p1StrategyCombo</cstring></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="p1StrategyCombo">
+        <property name="toolTip"><string>普通覆盖扫频请选择“原有覆盖扫频”；其他选项用于主动采集及其对照。</string></property>
+        <item>
+         <property name="text">
+          <string>任务与信息联合</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>信息矩阵对照</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>预测方差对照</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>随机对照</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>原有覆盖扫频</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="measurementPolicyLabel">
+        <property name="text"><string>测量口径：</string></property>
+        <property name="buddy"><cstring>measurementPolicyCombo</cstring></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="measurementPolicyCombo">
+        <property name="toolTip"><string>须与模型训练数据一致。legacy_mixed_v0模型请选择“旧均值采集与单帧在线 显式兼容模式”；raw_single_v1使用统一原始单帧。</string></property>
+        <item>
+         <property name="text">
+          <string>统一原始单帧 核心实验</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>旧均值采集与单帧在线 显式兼容模式</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QDoubleSpinBox" name="p1TimeBudgetSpin">
+        <property name="minimum">
+         <double>1.0</double>
+        </property>
+        <property name="maximum">
+         <double>1440.0</double>
+        </property>
+        <property name="value">
+         <double>120.0</double>
+        </property>
+        <property name="suffix">
+         <string> 分钟，会话上限</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QDoubleSpinBox" name="p1DepthSpin">
+        <property name="minimum">
+         <double>1.0</double>
+        </property>
+        <property name="maximum">
+         <double>200.0</double>
+        </property>
+        <property name="value">
+         <double>100.0</double>
+        </property>
+        <property name="suffix">
+         <string> mm 方向误差等效深度</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="p2TrainingCombo">
+        <item>
+         <property name="text">
+          <string>物理记忆加残差 GP</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>记忆 GP，无物理均值</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>原有 32 维 GP</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>轴向混合回归对照 32 维</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="p2FullTransitionCheck">
+        <property name="text">
+         <string>完整残差用于状态传播（关闭即旧零参考代理模式）</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="learn_state_meanCheck">
+        <property name="text">
+         <string>状态传播学习均值</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="learn_process_covarianceCheck">
+        <property name="text">
+         <string>附加学习过程协方差</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="learn_feedforwardCheck">
+        <property name="text">
+         <string>学习控制前馈</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="learn_feedforward_confidenceCheck">
+        <property name="text">
+         <string>前馈置信缩放</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="learn_feedback_gain_scheduleCheck">
+        <property name="text">
+         <string>反馈增益调度</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QDoubleSpinBox" name="learningFixedWeightSpin">
+        <property name="minimum">
+         <double>0.0</double>
+        </property>
+        <property name="maximum">
+         <double>1.0</double>
+        </property>
+        <property name="value">
+         <double>1.0</double>
+        </property>
+        <property name="suffix">
+         <string> 固定前馈权重</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QDoubleSpinBox" name="learningFixedGainSpin">
+        <property name="minimum">
+         <double>0.0</double>
+        </property>
+        <property name="maximum">
+         <double>2.0</double>
+        </property>
+        <property name="value">
+         <double>1.0</double>
+        </property>
+        <property name="suffix">
+         <string> 固定反馈增益倍率</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QSpinBox" name="p2FitBudgetSpin">
+        <property name="minimum">
+         <number>50</number>
+        </property>
+        <property name="maximum">
+         <number>2000</number>
+        </property>
+        <property name="value">
+         <number>600</number>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="loadResidualModelButton">
+        <property name="text">
+         <string>加载残差模型工件</string>
+        </property>
+        <property name="toolTip">
+         <string>候选工件完整校验后才切换模型。加载失败保留原模型、路径和物理记忆；模型文件变化后需重新加载。</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="p1p2MethodLabel">
+        <property name="text">
+         <string>各策略共用事件数、拟合样本数、时间上限和种子。P1/P2 扩展结果与小论文 32 维静态实验分开报告。</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     <item><widget class="QCheckBox" name="gateCompensationCheckBox"><property name="text"><string>门控补偿：区间不置信时回退标称指令</string></property><property name="toolTip"><string>按预测区间下界决定是否采用学习补偿；开环 GPR 路径生效</string></property></widget></item></layout></widget></widget></item></layout></widget></widget></item><item>
+    <widget class="QGroupBox" name="vectorGroupBox">
+     <property name="title">
+      <string>目标点与方向输入</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_Vector">
+      <property name="spacing">
+       <number>9</number>
+      </property>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_Pick3D">
+        <item>
+         <widget class="QPushButton" name="pickTargetPosButton">
+          <property name="toolTip">
+           <string>在三维或二维视图中选择一个目标点</string>
+          </property>
+          <property name="styleSheet">
+           <string notr="true"> font-weight: bold;</string>
+          </property>
+          <property name="text">
+           <string>选择目标点</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pickTargetSequenceButton">
+          <property name="toolTip">
+           <string>按顺序选择多个表面目标点；相邻选点之间不插值，每段只发送一条 GOTO</string>
+          </property>
+          <property name="styleSheet">
+           <string notr="true"> font-weight: bold;</string>
+          </property>
+          <property name="text">
+           <string>选择目标点序列</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="clearTargetPickerButton">
+          <property name="toolTip">
+           <string>清除已选目标点和输入内容</string>
+          </property>
+          <property name="styleSheet">
+           <string notr="true"> font-weight: bold;</string>
+          </property>
+          <property name="text">
+           <string>清除</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QLabel" name="targetSequenceStatusLabel">
+        <property name="text">
+         <string>目标序列：0 个点</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_Vector1">
+        <item>
+         <widget class="QLabel" name="label_Vector1">
+          <property name="text">
+           <string>目标点 (x y z)：</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="vector1Edit" />
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_Vector2">
+        <item>
+         <widget class="QLabel" name="label_Vector2">
+          <property name="text">
+           <string>方向向量 (x y z)：</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="vector2Edit" />
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QPushButton" name="sendVectorsButton">
+        <property name="text">
+         <string>发送目标指令</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="sendVectorsGprButton">
+        <property name="toolTip">
+         <string>使用已训练的 GPR 前馈补偿模型发送目标指令</string>
+        </property>
+        <property name="text">
+         <string>发送目标指令 + GPR补偿</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QTextEdit" name="logTextEdit">
+        <property name="enabled">
+         <bool>true</bool>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>100</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>150</height>
+         </size>
+        </property>
+        <property name="readOnly">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>ctkCollapsibleButton</class>
+   <extends>QWidget</extends>
+   <header>ctkCollapsibleButton.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>qMRMLWidget</class>
+   <extends>QWidget</extends>
+   <header>qMRMLWidget.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources />
+ <connections />
+</ui>

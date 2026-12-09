@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "mode": "operator_fixed_tool",
+  "units": "mm",
+  "X": {
+    "direction": "Tip_to_Platform",
+    "matrix": [
+      [0.9998371666779723, -0.017834839277250603, -0.00274929760458921, 1.7010825824268423],
+      [-0.017884788420071518, -0.9996525513610304, -0.019362616056526484, 36.08685367182164],
+      [-0.002403013219523034, 0.019408633783392665, -0.9998087469421986, -185.8159610648858],
+      [0.0, 0.0, 0.0, 1.0]
+    ]
+  },
+  "geometry": {
+    "dz_mm": 28.94203687778444,
+    "dz_bounds_mm": [5.0, 100.0],
+    "version": "operator_fixed_legacy_tool_reference"
+  },
+  "metadata": {
+    "tool_reference_mode": "operator_fixed_tool",
+    "tool_validation_bypassed": true,
+    "acceptance": "operator_supplied_no_physical_validation",
+    "source": "user_provided_legacy_matrix",
+    "authorization_date": "2026-11-09",
+    "requires_base_frame_each_start": true,
+    "fixed_installation_confirmed_by_user": true
+  }
+}

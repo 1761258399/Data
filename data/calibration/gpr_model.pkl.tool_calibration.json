@@ -1,0 +1,27 @@
+{
+  "tool_calibration_version": "0565caf24e1c929c",
+  "calibration_path": "E:\\Slicer-5.2.1-win-amd64\\Slicer 5.2.1\\mo\\module1\\module1\\base_to_tip.json",
+  "calibration_sha256": "4314fe9f28979ccd2b13a79ed6edf855c24e0ca8ddc4637a6d891007032b0951",
+  "model_path": "E:\\Slicer-5.2.1-win-amd64\\Slicer 5.2.1\\mo\\module1\\module1\\gpr_model.pkl",
+  "model_sha256": "8fa1d42ef51ef0569c6da77063ad0b2136e2f577d4bd107fcaa494d98b2a3c78",
+  "tool_transform": [
+    0.9998371666779723,
+    -0.017834839277250603,
+    -0.00274929760458921,
+    1.7010825824268423,
+    -0.017884788420071518,
+    -0.9996525513610304,
+    -0.019362616056526484,
+    36.08685367182164,
+    -0.002403013219523034,
+    0.019408633783392665,
+    -0.9998087469421986,
+    -185.8159610648858,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "dz_mm": 28.94203687778444,
+  "note": "Regenerated with numeric tool_transform snapshot for reuse decisions."
+}
