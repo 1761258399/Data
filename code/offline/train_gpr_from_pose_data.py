@@ -942,6 +942,106 @@ def _validate_event_rows(
     }
 
 
+def prepared_sample_fields():
+    """Column contract for complete, already validated format-v9 event samples."""
+    return (
+        ["PreparedSampleSchemaVersion", "ModelFormatVersion", "CalibrationVersion",
+         "SpeedSetting", "AccelerationSetting", "LoadCondition", "SourcePoolSize",
+         "SourcePoolIndex", "SelectionMode"]
+        + ["session_id", "source_file", "sample_k", "sample_end_k", "span_step", "time_k"]
+        + [f"feature_{axis + 1}" for axis in range(32)]
+        + [f"{group}_{axis + 1}" for group in
+           ("q_act_current", "q_act_prev", "du_k", "du_prev", "realized_increment",
+            "target_delta_d", "q_act_next") for axis in range(AXIS_COUNT)]
+    )
+
+
+def build_prepared_samples(rows, fieldnames, csv_path, model_format_version=9,
+                           reversal_eps=1e-4, audit=None):
+    """Read independent event rows without creating windows between selected events."""
+    if int(model_format_version) != 9 or list(fieldnames) != prepared_sample_fields():
+        raise ValueError("Prepared samples require the ordered 75-column format-v9 schema.")
+    if not rows:
+        raise ValueError("Prepared event CSV is empty.")
+    samples, keys, pool_indices = [], set(), []
+    signatures = set()
+    for line, row in enumerate(rows, start=2):
+        if None in row or any(value is None for value in row.values()):
+            raise ValueError(f"Malformed prepared event row {line}.")
+        if int(row["PreparedSampleSchemaVersion"]) != 1 or int(row["ModelFormatVersion"]) != 9:
+            raise ValueError(f"Unsupported prepared/model schema on row {line}.")
+        session = row["session_id"].strip()
+        source_file = row["source_file"].strip()
+        calibration = row["CalibrationVersion"].strip()
+        condition = tuple(row[key].strip() for key in
+                          ("SpeedSetting", "AccelerationSetting", "LoadCondition"))
+        pool_size, pool_index = int(row["SourcePoolSize"]), int(row["SourcePoolIndex"])
+        mode = row["SelectionMode"].strip()
+        if not all((session, source_file, calibration, *condition)) or mode != "uniform":
+            raise ValueError(f"Missing identity/condition or unsupported selection on row {line}.")
+        if not 0 <= pool_index < pool_size:
+            raise ValueError(f"Invalid source-pool index on row {line}.")
+        signatures.add((session, calibration, condition, pool_size, mode))
+        pool_indices.append(pool_index)
+        start, end, span = (int(row[key]) for key in ("sample_k", "sample_end_k", "span_step"))
+        key = (session, start, end)
+        if start < 2 or end != start + 1 or span != 1 or key in keys:
+            raise ValueError(f"Invalid or duplicate single-event identity on row {line}.")
+        keys.add(key)
+        features = np.asarray([float(row[f"feature_{axis + 1}"]) for axis in range(32)])
+        vectors = {group: np.asarray([float(row[f"{group}_{axis + 1}"])
+                                     for axis in range(AXIS_COUNT)])
+                   for group in ("q_act_current", "q_act_prev", "du_k", "du_prev",
+                                 "realized_increment", "target_delta_d", "q_act_next")}
+        time_k = float(row["time_k"])
+        if not np.isfinite(np.concatenate([features, *vectors.values(), [time_k]])).all():
+            raise ValueError(f"Nonfinite prepared features/labels on row {line}.")
+        for group, offset in (("q_act_current", 0), ("q_act_prev", 4),
+                              ("du_k", 12), ("du_prev", 16)):
+            if not np.array_equal(features[offset:offset + 4], vectors[group]):
+                raise ValueError(f"Prepared feature order differs from {group} on row {line}.")
+        realized = vectors["q_act_next"] - vectors["q_act_current"]
+        if (not np.allclose(vectors["realized_increment"], realized, rtol=1e-12, atol=1e-12)
+                or not np.allclose(vectors["target_delta_d"], vectors["du_k"] - realized,
+                                   rtol=1e-12, atol=1e-12)):
+            raise ValueError(f"Prepared displacement/label identity fails on row {line}.")
+        reversal = ((np.abs(vectors["du_k"]) > reversal_eps)
+                    & (np.abs(vectors["du_prev"]) > reversal_eps)
+                    & (vectors["du_k"] * vectors["du_prev"] < 0.0)).astype(float)
+        if not np.array_equal(features[28:32], reversal):
+            raise ValueError(f"Prepared reversal features disagree on row {line}.")
+        sample = dict(sample_k=start, sample_end_k=end, span_step=span, time_k=time_k,
+                      session_id=session, source_file=source_file, features=features,
+                      calibration_version=calibration, condition_signature=condition,
+                      q_act_prev_prev=features[8:12].copy(), du_prev_prev=features[20:24].copy(),
+                      tracking_error=features[24:28].copy(), reversal_mask=features[28:32].copy(),
+                      source_pool_size=pool_size, source_pool_index=pool_index, selection_mode=mode,
+                      **vectors)
+        samples.append(sample)
+    if len(signatures) != 1:
+        raise ValueError("A prepared CSV must contain one session/calibration/condition/selection.")
+    session, calibration, condition, pool_size, mode = next(iter(signatures))
+    if len(samples) > pool_size or not np.array_equal(
+            pool_indices, np.linspace(0, pool_size - 1, len(samples), dtype=int)):
+        raise ValueError("Prepared rows do not match the declared ordered uniform source-pool selection.")
+    magnitudes = np.max(np.abs(np.asarray([sample["du_k"] for sample in samples])), axis=1)
+    session_audit = dict(source_file=Path(csv_path).name, source_path=str(Path(csv_path).resolve()),
+                         session_id=session, calibration_version=calibration,
+                         condition_signature=list(condition), input_format="prepared_event_v1",
+                         boundary_rows=0, prepared_event_rows=len(samples), candidate_samples=len(samples),
+                         accepted_samples=len(samples), model_format_version=9,
+                         source_pool_size=pool_size, source_pool_indices=pool_indices,
+                         selection_mode=mode, event_role_counts={"prepared_event": len(samples)},
+                         command_step_band_counts={
+                             "small_le_0.6mm": int(np.count_nonzero(magnitudes <= 0.6)),
+                             "medium_0.6_to_1.2mm": int(np.count_nonzero((magnitudes > 0.6) & (magnitudes <= 1.2))),
+                             "large_gt_1.2mm": int(np.count_nonzero(magnitudes > 1.2))})
+    if audit is not None:
+        audit.clear()
+        audit.update(session_audit)
+    return samples
+
+
 def build_samples(
     csv_path,
     step_limit=2.0,
@@ -963,9 +1063,12 @@ def build_samples(
         )
 
     csv_path = Path(csv_path)
-    with csv_path.open("r", encoding="utf-8", newline="") as stream:
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
         rows = list(reader)
+        if "PreparedSampleSchemaVersion" in (reader.fieldnames or []):
+            return build_prepared_samples(rows, reader.fieldnames, csv_path,
+                                          model_format_version, reversal_eps, audit)
         metadata = _validate_event_rows(rows, set(reader.fieldnames or []))
 
     model_format_version = int(model_format_version)
@@ -1165,6 +1268,7 @@ def summarize_data_audits(session_audits):
     """Aggregate per-session skip statistics into a JSON-serializable summary."""
     numeric_fields = (
         "boundary_rows",
+        "prepared_event_rows",
         "declared_invalid_boundaries",
         "nonfinite_pose_boundaries",
         "effective_invalid_boundaries",
@@ -1216,6 +1320,8 @@ def print_data_audit(data_audit):
         + totals["skipped_motion_mismatch_samples"]
     )
     print("Input data audit:")
+    if totals.get("prepared_event_rows", 0):
+        print(f"  prepared event rows: {totals['prepared_event_rows']}")
     print(
         f"  boundaries: {totals['boundary_rows']}; "
         f"declared invalid: {totals['declared_invalid_boundaries']}; "
@@ -2717,6 +2823,10 @@ def main():
         default=str(SCRIPT_DIR / "gpr_sessions"),
         help="Directory used by the automatic size-ranked session workflow.",
     )
+    parser.add_argument("--train-csv", nargs="+", default=None,
+                        help="Explicit training CSV(s), paired with --test-csv; no size ranking.")
+    parser.add_argument("--test-csv", nargs="+", default=None,
+                        help="Untouched held-out CSV(s), paired with --train-csv.")
     parser.add_argument(
         "--auto-size-split",
         action="store_true",
@@ -2930,6 +3040,12 @@ def main():
         help="Comma-separated absolute error thresholds used to report the fraction of predictions within tolerance.",
     )
     args = parser.parse_args()
+    explicit_file_split = bool(args.train_csv or args.test_csv)
+    if explicit_file_split:
+        if not args.train_csv or not args.test_csv:
+            raise ValueError("Provide both --train-csv and --test-csv.")
+        if args.csv or args.auto_size_split or args.fit_all:
+            raise ValueError("Explicit --train-csv/--test-csv cannot use --csv, --auto-size-split or --fit-all.")
     estimator_family = parse_estimator_family(args.estimator_family)
     if args.optimizer_maxiter <= 0:
         raise ValueError("--optimizer-maxiter must be a positive integer.")
@@ -2977,11 +3093,17 @@ def main():
 
     if args.auto_size_split and args.csv:
         raise ValueError("Use either --auto-size-split/--session-dir or --csv, not both.")
-    auto_size_split = bool(args.auto_size_split or not args.csv)
+    auto_size_split = bool(not explicit_file_split and (args.auto_size_split or not args.csv))
     train_csv_paths = []
     test_csv_paths = []
     ignored_csv_paths = []
-    if auto_size_split:
+    if explicit_file_split:
+        train_csv_paths = resolve_csv_paths(args.train_csv)
+        test_csv_paths = resolve_csv_paths(args.test_csv)
+        if set(train_csv_paths) & set(test_csv_paths):
+            raise ValueError("Explicit training and test files must be disjoint.")
+        csv_paths = train_csv_paths + test_csv_paths
+    elif auto_size_split:
         train_csv_paths, test_csv_paths, ignored_csv_paths = (
             split_session_files_by_size(
                 args.session_dir,
@@ -3004,7 +3126,7 @@ def main():
     span_steps = parse_span_steps(args.span_steps)
     filter_reversals = args.enable_reversal_filter
 
-    if auto_size_split:
+    if auto_size_split or explicit_file_split:
         training_pool, training_source_metadata = build_samples_from_csvs(
             train_csv_paths,
             step_limit=args.step_limit,
@@ -3030,6 +3152,8 @@ def main():
         source_metadata = combine_source_metadata(
             training_source_metadata, test_source_metadata
         )
+        if set(training_source_metadata["session_ids"]) & set(test_source_metadata["session_ids"]):
+            raise ValueError("Training and held-out test SessionId values must be disjoint.")
         if args.calibrate_std:
             train_samples, val_samples = split_training_validation_samples(
                 training_pool,
@@ -3041,7 +3165,8 @@ def main():
             train_samples = list(training_pool)
             val_samples = []
         samples = list(training_pool) + list(test_samples)
-        split_strategy = "largest_files_train_smallest_files_test"
+        split_strategy = ("explicit_file_split" if explicit_file_split
+                          else "largest_files_train_smallest_files_test")
     else:
         samples, source_metadata = build_samples_from_csvs(
             csv_paths,
@@ -3104,7 +3229,7 @@ def main():
     y_val = np.asarray([s["target_delta_d"] for s in val_samples], dtype=float)
     y_test = np.asarray([s["target_delta_d"] for s in test_samples], dtype=float)
 
-    effective_max_train_samples = 0 if args.fit_all else args.max_train_samples
+    effective_max_train_samples = 0 if args.fit_all or explicit_file_split else args.max_train_samples
     fit_indices = select_training_subset_indices(
         x_train,
         max_train_samples=effective_max_train_samples,
@@ -3144,6 +3269,9 @@ def main():
     if args.fit_all:
         print("  split strategy: full-file fit; every valid sample is used for fitting")
         print("  validation/test split: disabled")
+    elif explicit_file_split:
+        print("  split strategy: explicitly assigned training and untouched held-out test files")
+        print("  all supplied training events are used; validation is enabled only with --calibrate-std")
     elif auto_size_split:
         print(
             "  split strategy: two largest files = training pool; "
@@ -3297,14 +3425,12 @@ def main():
 
     if args.fit_all:
         model_params, scaler_info = extract_model_parameters(model, scaler)
-        raw_rows = sum(
-            sum(1 for _ in path.open("r", encoding="utf-8")) - 1
-            for path in csv_paths
-        )
+        raw_rows = source_metadata["data_audit"]["totals"]["boundary_rows"]
         metadata = {
             "source_csv": source_metadata["source_files"],
             "source_sessions": source_metadata["session_ids"],
             "auto_size_split": False,
+            "explicit_file_split": False,
             "full_file_fit": True,
             "training_csv": [str(path) for path in csv_paths],
             "test_csv": [],
@@ -3314,6 +3440,7 @@ def main():
             "validation_sessions": [],
             "test_sessions": [],
             "raw_rows": raw_rows,
+            "prepared_event_rows": source_metadata["data_audit"]["totals"].get("prepared_event_rows", 0),
             "valid_samples": len(samples),
             "data_audit": source_metadata["data_audit"],
             "train_size": len(train_samples),
@@ -3478,6 +3605,7 @@ def main():
             "source_csv": source_metadata["source_files"],
             "source_sessions": source_metadata["session_ids"],
             "auto_size_split": auto_size_split,
+            "explicit_file_split": explicit_file_split,
             "training_csv": [str(path) for path in train_csv_paths],
             "test_csv": [str(path) for path in test_csv_paths],
             "ignored_csv": [str(path) for path in ignored_csv_paths],
@@ -3485,10 +3613,8 @@ def main():
             "fit_training_sessions": fit_training_sessions,
             "validation_sessions": validation_sessions,
             "test_sessions": test_sessions,
-            "raw_rows": sum(
-                sum(1 for _ in path.open("r", encoding="utf-8")) - 1
-                for path in csv_paths
-            ),
+            "raw_rows": source_metadata["data_audit"]["totals"]["boundary_rows"],
+            "prepared_event_rows": source_metadata["data_audit"]["totals"].get("prepared_event_rows", 0),
             "valid_samples": len(samples),
             "data_audit": source_metadata["data_audit"],
             "train_size": len(train_samples),
@@ -3498,7 +3624,8 @@ def main():
             "val_ratio": effective_val_ratio,
             "test_ratio": effective_test_ratio,
             "split_strategy": split_strategy,
-            "training_validation_split_mode": parse_split_mode(args.split_mode),
+            "training_validation_split_mode": (parse_split_mode(args.split_mode)
+                                               if not explicit_file_split or args.calibrate_std else None),
             "seed": args.seed,
             "step_limit": args.step_limit,
             "ndi_edge_guard": int(args.ndi_edge_guard),

@@ -266,6 +266,8 @@ def main():
         default=str(Path(__file__).resolve().parent / "gpr_sessions"),
         help="Directory used by the automatic size-ranked four-session workflow.",
     )
+    parser.add_argument("--test-only", action="store_true",
+                        help="Treat every reconstructed record from explicit --csv files as held-out test data.")
     parser.add_argument(
         "--auto-size-split",
         action="store_true",
@@ -399,6 +401,13 @@ def main():
         help="Comma-separated absolute error thresholds used to report the fraction of predictions within tolerance.",
     )
     args = parser.parse_args()
+    if args.test_only:
+        if not args.csv or args.auto_size_split:
+            raise ValueError("--test-only requires --csv and cannot use --auto-size-split.")
+        if args.calibrate_std:
+            raise ValueError("--test-only cannot calibrate uncertainty on the held-out test data.")
+        if str(args.predict_split).strip().lower() not in {"test", "all"}:
+            raise ValueError("--test-only exposes only --predict-split test or all.")
     error_thresholds = parse_error_thresholds(args.error_thresholds)
     if args.error_threshold is not None and args.error_threshold not in error_thresholds:
         error_thresholds = sorted(error_thresholds + [args.error_threshold])
@@ -481,6 +490,7 @@ def main():
     if (
         args.strict_session_split
         and not auto_size_split
+        and not args.test_only
         and len(source_metadata["session_ids"]) < 2
     ):
         raise ValueError(
@@ -488,7 +498,14 @@ def main():
         )
     calibration_version = source_metadata["calibration_version"]
 
-    if auto_size_split:
+    if args.test_only:
+        train_samples = []
+        val_samples = []
+        test_samples = list(samples)
+        split_strategy = "explicit_test_only"
+        if set(source_metadata["session_ids"]) & set(artifact.get("source_sessions", [])):
+            raise ValueError("Held-out test SessionId overlaps the saved model's training sessions.")
+    elif auto_size_split:
         train_samples = []
         val_samples = []
         test_samples = list(samples)
@@ -688,6 +705,7 @@ def main():
         "source_csv": source_metadata["source_files"],
         "source_sessions": source_metadata["session_ids"],
         "auto_size_split": auto_size_split,
+        "test_only": bool(args.test_only),
         "expected_training_csv": [str(path) for path in expected_training_paths],
         "test_csv": [str(path) for path in csv_paths],
         "ignored_csv": [str(path) for path in ignored_csv_paths],
@@ -711,9 +729,9 @@ def main():
         "train_samples": len(train_samples),
         "val_samples": len(val_samples),
         "test_samples": len(test_samples),
-        "train_ratio": (0.0 if auto_size_split else args.train_ratio),
-        "val_ratio": (0.0 if auto_size_split else args.val_ratio),
-        "test_ratio": (1.0 if auto_size_split else 1.0 - args.train_ratio - args.val_ratio),
+        "train_ratio": (0.0 if auto_size_split or args.test_only else args.train_ratio),
+        "val_ratio": (0.0 if auto_size_split or args.test_only else args.val_ratio),
+        "test_ratio": (1.0 if auto_size_split or args.test_only else 1.0 - args.train_ratio - args.val_ratio),
         "seed": args.seed,
         "split_mode": split_strategy,
         "predict_split": predict_split,
